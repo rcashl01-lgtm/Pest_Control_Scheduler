@@ -1,0 +1,82 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f5f5f5;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+
+.sidebar .button {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-padding: 10 15;
+    -fx-background-radius: 5;
+}
+
+.sidebar .button:hover {
+    -fx-background-color: #3d566e;
+}
+.logo {
+    -fx-font-size: 32px;
+    -fx-font-family: Montserrat, sans-serif;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Top Navigation Buttons */
+.top-button {
+    -fx-background-radius: 5;
+    -fx-text-fill: white;
+    -fx-padding: 10 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.top-button:hover {
+    -fx-opacity: 0.85;
+}
+
+/* Back to Home Button*/
+.home-button {
+    -fx-background-color: #4A90E2;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 15;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.home-button:hover {
+    -fx-opacity: 0.85;
+}
+
+/* Color Variants */
+.blue { -fx-background-color: #4A90E2; }
+.green { -fx-background-color: #5CB85C; }
+.pink { -fx-background-color: #F06292; }
+.red{ -fx-background-color: #ff0000da; }
+.orange { -fx-background-color: #FF9800; }
+
+/* Technician cards */
+.tech-card {
+    -fx-background-color: rgb(63, 61, 61);
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-border-color: #201f1f;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.appointment-card {
+    -fx-background-color: #c8c8c8;
+    -fx-padding: 10;
+    -fx-border-color: #a5b7ef;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}

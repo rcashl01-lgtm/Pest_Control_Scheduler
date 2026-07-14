@@ -1,0 +1,286 @@
+Pseudocode Assignment
+
+Name:Ryan Cashler
+
+Start Program
+
+Connect_To_Account
+
+While True:
+
+    Print_Main_Menu()
+
+    userChoice = Get_User_Input()
+
+    If userChoice = "1":
+        Add_New_Customer()
+    
+    Else If userChoice == "2":
+        Create_Recurring_Service()
+
+    Else If userChoice == "3":
+        Create_One_Time_Service()
+    
+    Else If userChoice == "4":
+        Search_Customer()
+
+    Else If userChoice == "5":
+        Delete_Service()
+    
+    Else If userChoice == "6":
+        Generate_Recurring_Service_Orders()
+
+    Else If userChoice == "0":
+        Break
+
+End While
+
+Function Add_New_Customer():
+
+    Print ("Add New Customer")
+
+    firstName = Input("Enter First Name: ")
+    lastName = Input("Enter Last Name: ")
+    phoneNum = Input("Enter Phone Number: ")
+    emailAdd = Input("Enter Email Address: ")
+    homeAdd = Input("Enter Service Address: ")
+    billAdd = Input("Enter Billing Address: ")
+
+    Confirm = Input("Save this customer? (Y/N)")
+
+    If Confirm == "Y":
+        Insert Into Customers(firstName, lastName, phoneNum, emailAdd, homeAdd, billAdd)
+        Print ("Customer Added Successfully!")
+    
+    Else:
+        Print ("Customer Not Added!")
+    
+    Return
+
+Function Create_Recurring_Service():
+
+    Print ("Create Recurring Service")
+
+    customer = Search_Customer()
+
+    If customer Is Null:
+        choice = Input("Customer Not Found! Add New Customer? (Y/N)")
+
+        If choice == "Y":
+            Add_New_Customer()
+            customer = Search_Customer()
+
+            If customer Is Null:
+                Print("Customer Still not Found!")
+                Return
+
+        Else:
+            Print ("Must Create Customer Before Assigning Them Service!")
+            Return
+    
+    programID = Input("Enter Service Program ID: ")
+    frequency = Input("Enter Service Frequency (Monthly, Quarterly, etc.): ")
+    startDate = Input("Enter Start Date For Service (MM/DD/YYYY): ")
+    price = Input ("Enter Price Per Service: ")
+
+    Confirm = Input("Create Recurring Service? (Y/N)")
+
+    If Confirm == "Y":
+        newService = Create_Object()
+        newService.ID = Generate_Unique_ID(RecurringServices)
+        newService.customerID = customer.ID
+        newService.programID     = programID
+        newService.frequency  = frequency
+        newService.startDate  = startDate
+        newService.price      = price
+        newService.nextServiceDate = startDate
+
+        ADD newService TO RecurringServices
+
+        Print "Recurring service created."
+    
+    Else:
+        Print("Recurring Service Cancelled.")
+    
+    Return
+
+Function Generate_Recurring_Service_Orders():
+
+    today = Current_Date()
+
+    For each recurring in RecurringServices:
+
+        If today >= recurring.nextServiceDate:
+
+            newService = Create_Object()
+            newService.ID = Generate_Unique_ID(OneTimeServices)
+            newService.customerId = recurring.customerID
+            newService.serviceType = recurring.programID
+            newService.date = recurring.nextServiceDate
+            newService.technician = Assign_Technician(recurring.customerID)
+            newService.price = recurring.price
+
+            Add newService To OneTimeServices
+
+            Print "Service Order Generated for " + recurring.customerID
+
+            If recurring.frequency == "Monthly":
+                recurring.nextServiceDate = Add_Months(recurring.nextServiceDate, 1)
+
+            Else If recurring.frequency == "Quarterly":
+                recurring.nextServiceDate = Add_Months(recurring.nextServiceDate, 3)
+
+    Return
+
+Function Assign_Technician(customerID):
+    techID = Input("Enter Tech ID: ")
+    Return techID
+
+Function Add_Months(date, numMonths):
+    newMonth = date.month + numMonths
+    newYear = date.year
+
+    While newMonth > 12: 
+        newMonth = newMonth - 12
+        newYear = newYear + 1
+
+    Return Date(newMonth, date.day, newYear)
+
+Function Create_One_Time_Service():
+
+    Print ("Create One-Time Service")
+
+    customer = Search_Customer()
+
+    If customer Is Null:
+        choice = Input("Customer Not Found! Add New Customer? (Y/N)")
+
+        If choice == "Y":
+            Add_New_Customer()
+            customer = Search_Customer()
+
+        Else:
+            Print ("Must Create Customer Before Assigning Them Service!")
+            Return
+    
+    serviceType = Input("Enter Service Type: ")
+    serviceDate = Input("Enter Service Date (MM/DD/YYYY):")
+    technician = Input("Assign Technician ID: ")
+    price = Input("Enter Price: ")
+
+    Confirm = Input("Schedule One-Time Service? (Y/N)")
+
+    If Confirm == "Y":
+        newService = Create_Object()
+        newService.ID = Generate_Unique_ID(OneTimeServices)
+        newService.customerID = customer.ID
+        newService.serviceType = serviceType
+        newService.serviceDate = serviceDate
+        newService.technician = technician
+        newService.price = price
+
+        Add newService To OneTimeServices
+        Print("One-Time Service Scheduled.")
+
+    Else:
+        Print("One-Time Service Cancelled.")
+    
+    Return
+
+Function Generate_Unique_ID(list):
+    If Length(list) == 0:
+        Return 1
+
+    highest = 0
+
+    For each item in list:
+        If item.ID > highest:
+            highest = item.ID
+
+    Return highest + 1
+
+Function Search_Customer():
+
+    Print "Search for Customer"
+    Print "1. Search by Customer ID"
+    Print "2. Search by Last Name"
+    Print "0. Cancel"
+
+    choice = Get_User_Input()
+
+    If choice == "0":
+        Return Null
+
+    If choice == "1":
+        id = Input("Enter Customer ID:")
+
+        For each customer In Customers:
+            If customer.ID == id:
+                Return customer
+
+        Print "No Customer Found With That ID."
+        Return Null
+
+    Else If choice == "2":
+        lastName = Input("Enter Last Name:")
+        matches = Empty List
+
+        For each customer In Customers:
+            If customer.lastName == lastName:
+                Add customer To matches
+
+        If Length(matches) == 0:
+            Print "No Customers Found."
+            Return Null
+
+        Else If Length(matches) == 1:
+            Return matches[0]
+
+        Else:
+            Print "Multiple Customers Found:"
+            Print_List(matches)
+            index = Input("Select a Customer by Number:")
+            Return matches[index]
+
+    Else:
+        Print "Invalid Selection."
+        Return Null
+
+Function Delete_Service():
+
+    Print "Delete Service"
+    Print "1. Delete Recurring Service"
+    Print "2. Delete One-Time Service"
+    Print "0. Cancel"
+
+    choice = Get_User_Input()
+
+    If choice == "0":
+        Return
+
+    Else If choice == "1":
+        id = Input("Enter Recurring Service ID:")
+        
+        For i From 0 To Length(RecurringServices)-1:
+            If RecurringServices[i].ID == id:
+                Remove RecurringServices[i]
+                Print "Recurring service deleted."
+                Return
+
+        Print "Service not found."
+
+    Else If choice == "2":
+        id = Input("Enter One-Time Service ID:")
+
+        For i From 0 To Length(OneTimeServices)-1:
+            If OneTimeServices[i].ID == id:
+                Remove OneTimeServices[i]
+                Print "One-time service deleted."
+                Return
+
+        Print "Service not found."
+
+    Else:
+        Print "Invalid selection."
+
+    Return
